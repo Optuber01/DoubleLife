@@ -105,6 +105,9 @@ public class SessionManager {
             deleteBackup(player.getUniqueId());
         }
 
+        if (plugin.getActivityListener() != null) {
+            plugin.getActivityListener().flushBlocks(player.getUniqueId(), session);
+        }
         plugin.getSessionReporter().report(session, player.getName());
         cooldowns.put(player.getUniqueId(), System.currentTimeMillis() + plugin.getPluginConfig().getCooldownDuration() * 1000L);
 
